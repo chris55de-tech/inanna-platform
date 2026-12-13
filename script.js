@@ -46,7 +46,7 @@ function renderSleeves() {
   push1.onclick = closeSleeves; head1.append(h3_1, push1);
 
   const photo = el("div", "photo-slot");
-  const coinPreview = el("img"); coinPreview.src = "coin.png"; coinPreview.style.cssText = "width:74px;height:74px;border-radius:50%;margin:0 auto 6px;display:block;";
+  const coinPreview = el("img"); coinPreview.src ="coin 2.png" ; coinPreview.style.cssText = "width:74px;height:74px;border-radius:50%;margin:0 auto 6px;display:block;";
   coinPreview.onerror = () => { coinPreview.style.display = "none"; };
   const pCap = el("div");
   pCap.append(document.createTextNode("Low-Fee "), el("span", "op-red", "OP"), document.createTextNode(" Network On-Ramp & $1.00 Index Guide"));
