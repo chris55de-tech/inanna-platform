@@ -3,102 +3,110 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>OP Dollar Bars — Inanna Platform</title>
+<title>OP NETWORK $bars — Inanna Platform</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
   body { background: #0d0f14; color: #f4f6fa; padding: 14px; max-width: 520px; margin: 0 auto; }
-  header { text-align: center; padding: 12px 0 16px; border-bottom: 1px solid #222632; margin-bottom: 14px; }
-  .brand-mini { font-size: 0.72rem; letter-spacing: 2px; color: #8c96a6; text-transform: uppercase; margin-bottom: 4px; }
-  h1 { font-size: 1.55rem; color: #ffffff; letter-spacing: 0.4px; }
+  header { position: relative; text-align: center; padding: 26px 12px 24px; border-bottom: 1px solid #222632; margin-bottom: 12px; border-radius: 16px; overflow: hidden; background: radial-gradient(ellipse 75% 65% at 50% 50%, rgba(255, 176, 58, 0.14), rgba(13, 15, 20, 0.95)); }
+  header::before { content: ""; position: absolute; inset: 0; background: url("coin 2.png") center/158px 158px no-repeat; opacity: 0.34; pointer-events: none; mask-image: radial-gradient(ellipse 68% 62% at 50% 50%, #000 55%, transparent 100%); -webkit-mask-image: radial-gradient(ellipse 68% 62% at 50% 50%, #000 55%, transparent 100%); }
+  header > * { position: relative; z-index: 1; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95); }
+  .brand-mini { font-size: 0.68rem; letter-spacing: 2px; color: #cbd2df; text-transform: uppercase; margin-bottom: 3px; font-weight: 700; }
+  h1 { font-size: 1.6rem; letter-spacing: 0.4px; }
   .op-red { color: #FF0421; font-weight: 800; }
+  .bars-light { color: #ff8594; font-size: 1.05rem; font-weight: 700; text-transform: lowercase; }
   .in-gold { color: #ffd166; font-weight: 700; }
-  .sub { font-size: 0.82rem; color: #9aa3b2; margin-top: 5px; line-height: 1.4; }
-  .price-bar { display: flex; justify-content: space-between; gap: 6px; background: #151922; border: 1px solid #252b38; border-radius: 11px; padding: 9px 12px; margin-bottom: 12px; font-size: 0.78rem; }
-  .price-item span { color: #8c96a6; display: block; font-size: 0.68rem; }
-  .price-item strong { color: #4ade80; font-size: 0.85rem; }
-  .promo-box { background: linear-gradient(135deg, #1b1712, #171c26); border: 1px solid #ff9d2e; border-radius: 13px; padding: 13px; margin-bottom: 12px; }
-  .promo-title { font-size: 0.88rem; font-weight: 700; color: #ffd166; margin-bottom: 5px; }
-  .promo-text { font-size: 0.78rem; color: #d8dee9; line-height: 1.45; }
-  .guarantee-bar { background: #13221c; border: 1px solid #22543d; color: #86efac; border-radius: 10px; padding: 9px 12px; font-size: 0.76rem; line-height: 1.4; margin-bottom: 14px; }
-  .wallet-bar { display: flex; justify-content: space-between; align-items: center; background: #151922; padding: 11px 13px; border-radius: 12px; border: 1px solid #252b38; margin-bottom: 12px; }
-  .wallet-status { font-size: 0.82rem; color: #cbd2df; }
+  .sub { font-size: 0.79rem; color: #d8dee9; margin-top: 5px; line-height: 1.4; }
+  .sleeve-tabs { display: flex; gap: 8px; margin-bottom: 12px; }
+  .sleeve-tab { flex: 1; background: #181d28; color: #ffd166; border: 1px solid #323b4e; padding: 10px 8px; font-size: 0.77rem; border-radius: 11px; font-weight: 700; text-align: center; cursor: pointer; }
+  .sleeve-tab.op-tab { border-color: #FF0421; color: #fff; background: linear-gradient(135deg, #241217, #181d28); }
+  .price-bar { display: flex; justify-content: space-between; gap: 6px; background: #151922; border: 1px solid #252b38; border-radius: 11px; padding: 8px 12px; margin-bottom: 12px; font-size: 0.78rem; }
+  .price-item span { color: #8c96a6; display: block; font-size: 0.66rem; }
+  .price-item strong { color: #4ade80; font-size: 0.84rem; }
+  .guarantee-bar { background: #13221c; border: 1px solid #22543d; color: #86efac; border-radius: 10px; padding: 9px 12px; font-size: 0.75rem; line-height: 1.4; margin-bottom: 12px; }
+  .wallet-bar { display: flex; justify-content: space-between; align-items: center; background: #151922; padding: 10px 13px; border-radius: 12px; border: 1px solid #252b38; margin-bottom: 12px; }
+  .wallet-status { font-size: 0.8rem; color: #cbd2df; }
   button { cursor: pointer; border: none; border-radius: 10px; font-weight: 600; transition: 0.15s; }
-  .btn-connect { background: #FF0421; color: #ffffff; padding: 8px 13px; font-size: 0.82rem; }
-  .pay-select { background: #151922; border: 1px solid #252b38; border-radius: 12px; padding: 10px 12px; margin-bottom: 14px; }
-  .pay-label { font-size: 0.74rem; color: #9aa3b2; margin-bottom: 7px; }
+  .btn-connect { background: #FF0421; color: #ffffff; padding: 8px 13px; font-size: 0.8rem; }
+  .pay-select { background: #151922; border: 1px solid #252b38; border-radius: 12px; padding: 10px 12px; margin-bottom: 13px; }
+  .pay-label { font-size: 0.73rem; color: #9aa3b2; margin-bottom: 7px; }
   .pay-pills { display: flex; gap: 6px; }
-  .pay-pill { flex: 1; background: #1e2430; color: #cbd2df; padding: 7px 4px; font-size: 0.76rem; border: 1px solid #2d3545; border-radius: 8px; }
+  .pay-pill { flex: 1; background: #1e2430; color: #cbd2df; padding: 7px 4px; font-size: 0.75rem; border: 1px solid #2d3545; border-radius: 8px; }
   .pay-pill.active { background: #FF0421; color: #fff; border-color: #FF0421; }
   .card { background: #151922; border: 1px solid #252b38; border-radius: 14px; padding: 14px; margin-bottom: 12px; }
   .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-  .ticker { font-size: 1.08rem; font-weight: 700; color: #ffd166; }
-  .asset-name { font-size: 0.8rem; color: #9aa3b2; }
-  .price-tag { background: #1f2937; color: #4ade80; font-size: 0.78rem; font-weight: 700; padding: 4px 8px; border-radius: 8px; }
+  .ticker { font-size: 1.02rem; font-weight: 700; color: #ffd166; }
+  .asset-name { font-size: 0.78rem; color: #9aa3b2; }
+  .price-tag { background: #1f2937; color: #4ade80; font-size: 0.74rem; font-weight: 700; padding: 4px 8px; border-radius: 8px; }
   .controls { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 10px 0; background: #0d0f14; padding: 7px; border-radius: 10px; border: 1px solid #222632; }
   .step-btn { background: #232936; color: #fff; width: 36px; height: 36px; font-size: 1.15rem; }
   .qty-display { text-align: center; flex: 1; }
-  .qty-num { font-size: 1.02rem; font-weight: 700; color: #fff; }
-  .qty-sub { font-size: 0.73rem; color: #9aa3b2; }
+  .qty-num { font-size: 1rem; font-weight: 700; color: #fff; }
+  .qty-sub { font-size: 0.72rem; color: #9aa3b2; }
   .presets { display: flex; gap: 6px; margin-bottom: 10px; }
-  .preset-btn { flex: 1; background: #1e2430; color: #cbd2df; padding: 6px 0; font-size: 0.76rem; border: 1px solid #2d3545; }
+  .preset-btn { flex: 1; background: #1e2430; color: #cbd2df; padding: 6px 0; font-size: 0.75rem; border: 1px solid #2d3545; }
   .actions { display: flex; gap: 7px; }
-  .btn-mint { flex: 2; background: linear-gradient(135deg, #FF0421, #ff5e3a); color: #fff; padding: 10px; font-size: 0.86rem; }
-  .btn-dex { flex: 1.4; background: #1e2430; color: #ffd166; padding: 10px 6px; font-size: 0.76rem; border: 1px solid #ffd166; text-align: center; text-decoration: none; border-radius: 10px; font-weight: 600; }
-  .btn-add { flex: 1; background: #1e2430; color: #cbd2df; padding: 10px 6px; font-size: 0.74rem; border: 1px solid #2d3545; }
-  .status-msg { font-size: 0.76rem; color: #ffd166; margin-top: 7px; min-height: 14px; }
-  .info-box { background: #151922; border: 1px solid #252b38; border-radius: 13px; padding: 13px; margin-top: 14px; font-size: 0.78rem; color: #cbd2df; line-height: 1.5; }
-  .info-box h2 { font-size: 0.9rem; color: #fff; margin-bottom: 7px; }
-  .info-box ul { padding-left: 16px; }
-  .info-box li { margin-bottom: 6px; }
-  .dir-item { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; border-bottom: 1px solid #222632; font-size: 0.75rem; }
+  .btn-mint { flex: 2; background: linear-gradient(135deg, #FF0421, #ff5e3a); color: #fff; padding: 10px; font-size: 0.84rem; }
+  .btn-dex { flex: 1.4; background: #1e2430; color: #ffd166; padding: 10px 6px; font-size: 0.75rem; border: 1px solid #ffd166; text-align: center; text-decoration: none; border-radius: 10px; font-weight: 600; }
+  .btn-add { flex: 1; background: #1e2430; color: #cbd2df; padding: 10px 6px; font-size: 0.73rem; border: 1px solid #2d3545; }
+  .status-msg { font-size: 0.75rem; color: #ffd166; margin-top: 7px; min-height: 14px; }
+  .info-box { background: #151922; border: 1px solid #252b38; border-radius: 13px; padding: 13px; margin-top: 14px; font-size: 0.77rem; color: #cbd2df; line-height: 1.5; }
+  .info-box h2 { font-size: 0.88rem; color: #fff; margin-bottom: 7px; }
+  .dir-item { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; border-bottom: 1px solid #222632; font-size: 0.74rem; }
   .dir-item:last-child { border-bottom: none; }
   .dir-item a { color: #FF0421; text-decoration: none; font-weight: 600; }
-  footer { text-align: center; font-size: 0.72rem; color: #6c7586; margin-top: 18px; padding-bottom: 24px; line-height: 1.5; }
+  .backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.72); z-index: 40; }
+  .backdrop.open { display: block; }
+  .sleeve { position: fixed; left: 0; right: 0; bottom: 0; height: 68vh; max-width: 520px; margin: 0 auto; background: #141822; border-top: 2px solid #FF0421; border-radius: 20px 20px 0 0; padding: 14px 16px 26px; z-index: 50; transform: translateY(105%); transition: transform 0.28s ease; overflow-y: auto; }
+  .sleeve.open { transform: translateY(0); }
+  .sleeve-handle { width: 44px; height: 5px; background: #3b4458; border-radius: 99px; margin: 0 auto 10px; }
+  .sleeve-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .sleeve-head h3 { font-size: 1rem; color: #fff; }
+  .btn-push { background: #232936; color: #cbd2df; padding: 6px 11px; font-size: 0.75rem; border-radius: 8px; }
+  .photo-slot { background: #0d0f14; border: 1px dashed #3b4458; border-radius: 12px; padding: 14px; text-align: center; margin: 10px 0; color: #9aa3b2; font-size: 0.76rem; }
+  .step-card { background: #0d0f14; border: 1px solid #252b38; border-radius: 11px; padding: 10px 12px; margin-bottom: 9px; font-size: 0.77rem; line-height: 1.45; color: #d8dee9; }
+  .step-card strong { color: #ffd166; }
+  .btn-cheap { display: block; width: 100%; background: #FF0421; color: #fff; text-align: center; text-decoration: none; padding: 10px; border-radius: 10px; font-weight: 700; font-size: 0.82rem; margin: 8px 0 12px; }
+  .fine-print { background: #0d0f14; border-top: 1px solid #252b38; padding: 10px 11px; border-radius: 10px; font-size: 0.69rem; line-height: 1.45; color: #9aa3b2; }
+  .fine-print p { margin-bottom: 6px; }
+  .fine-print p:last-child { margin-bottom: 0; }
+  .fine-print strong { color: #cbd2df; }
+  footer { text-align: center; font-size: 0.71rem; color: #6c7586; margin-top: 18px; padding-bottom: 24px; line-height: 1.5; }
 </style>
 </head>
 <body>
 
 <header>
   <div class="brand-mini">INANNA PLATFORM</div>
-  <h1><span class="op-red">OP</span> DOLLAR BARS</h1>
-  <div class="sub">Standardized $1.00 Whole-Dollar Units on <span class="op-red">Optimism</span></div>
+  <h1><span class="op-red">OP NETWORK</span> <span class="bars-light">$bars</span></h1>
+  <div class="sub">Live Auto-Rebalancing $1.00 Crypto Index Units on <span class="op-red">Optimism</span></div>
 </header>
 
-<div class="price-bar">
-  <div class="price-item"><span><strong class="op-red" style="display:inline;font-size:0.7rem;">OP</strong> LIVE PRICE</span><strong id="opPrice">Loading...</strong></div>
-  <div class="price-item"><span>BTC LIVE PRICE</span><strong id="btcPrice">Loading...</strong></div>
-  <div class="price-item"><span>USDC PEG</span><strong>$1.00</strong></div>
+<div class="sleeve-tabs">
+  <button class="sleeve-tab op-tab" onclick="openSleeve(1)">1. Starter &amp; Cheap <span class="op-red">OP</span> Guide</button>
+  <button class="sleeve-tab" onclick="openSleeve(2)">2. Build Index (Coming Next)</button>
 </div>
 
-<div class="promo-box">
-  <div class="promo-title"><span class="in-gold">IN/</span>BTC &amp; <span class="op-red">OP</span>/WBTC — Pure BTC Profit-Lock Engine</div>
-  <div class="promo-text">Now with a pure BTC wallet strategy: lock in and separate your BTC profits fast without sending funds to another wallet or paying extra swap and gas fees to shift into another token.</div>
+<div class="price-bar">
+  <div class="price-item"><span><strong class="op-red" style="display:inline;font-size:0.68rem;">OP</strong> LIVE PRICE</span><strong id="opPrice">Loading...</strong></div>
+  <div class="price-item"><span>BTC LIVE PRICE</span><strong id="btcPrice">Loading...</strong></div>
+  <div class="price-item"><span>INDEX UNIT</span><strong>$1.00 Bar</strong></div>
 </div>
 
 <div class="guarantee-bar">
-  <strong>Price-Lock Guarantee:</strong> Your entry price is locked in at the exact second of purchase—never delayed by the 24-hour vault security hold. Need zero wait? Use <strong>Instant DEX</strong> for immediate wallet delivery.
+  <strong>Live Index Balance + Price Lock:</strong> Your $1.00 Dollar Bar automatically feeds and rebalances your crypto basket. Entry price locks the exact second you buy.
 </div>
 
 <div class="wallet-bar">
-  <div class="wallet-status" id="walletStatus">Not Connected (<span class="op-red">Optimism</span>)</div>
+  <div class="wallet-status" id="walletStatus">Web3 Wallet: Not Connected (<span class="op-red">OP</span>)</div>
   <button class="btn-connect" id="connectBtn" onclick="connectWallet()">Connect Wallet</button>
 </div>
 
 <div class="pay-select">
-  <div class="pay-label">Select Exchange Payment Token (<span class="op-red">OP</span> Network):</div>
+  <div class="pay-label">Select Payment Token (<span class="op-red">OP</span> Network):</div>
   <div class="pay-pills" id="payPills"></div>
 </div>
 
 <div id="vaultList"></div>
-
-<div class="info-box">
-  <h2>Vault Mechanics, Timing &amp; Dual-Engine Motor</h2>
-  <ul>
-    <li><strong>Instant DEX vs. Direct Vault Mint:</strong> Buying through Uniswap DEX settles <strong>instantly (0 delay)</strong>. Direct Chamber vault mints lock in your exact purchase price right away and enforce a standard <strong>24-hour anti-flash-loan security hold</strong> before shares can be transferred.</li>
-    <li><strong>Platform Interactions:</strong> Vault deposits mint composable ERC-20 receipt shares backed 1:1 by underlying <span class="op-red">Optimism</span> assets.</li>
-    <li><strong>Dual-Engine Crypto Motor:</strong> Idle vault balances route into on-chain yield strategies (Aave lending &amp; DEX LP fee capture) while your receipt shares act as a second liquid balance to compound returns.</li>
-  </ul>
-</div>
 
 <div class="info-box">
   <h2>Official Contracts Minted by Inanna (<span class="op-red">OP</span> Mainnet)</h2>
@@ -110,6 +118,10 @@
   0.50% Entry Fee ($0.995 shares per $1.00) &bull; 1.00% Exit Fee &bull; 0% Management Fee.<br>
   Not financial advice. Digital asset values fluctuate.
 </footer>
+
+<div class="backdrop" id="backdrop" onclick="closeSleeves()"></div>
+<div class="sleeve" id="sleeve1"></div>
+<div class="sleeve" id="sleeve2"></div>
 
 <script src="script.js"></script>
 </body>
