@@ -76,7 +76,8 @@ function renderSleeves() {
 }
   async function fetchLivePrices() {
   try {
-    const res = await fetch(u("https://coingecko.com", "/api/v3/simple/price?ids=optimism,bitcoin,ethereum&vs_currencies=usd"));
+  const res = await fetch(u("api." + "coingecko.com", "/api/v3/simple/price?ids=optimism,bitcoin,ethereum&vs_currencies=usd"));
+
     const d = await res.json();
     livePrices = { op: d.optimism?.usd || 0, btc: d.bitcoin?.usd || 0, eth: d.ethereum?.usd || 0 };
     document.getElementById("opPrice").textContent = livePrices.op ? "$" + livePrices.op.toFixed(2) : "Live";
