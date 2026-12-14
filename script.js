@@ -39,6 +39,17 @@ function closeSleeves() {
   document.getElementById("sleeve2").classList.remove("open");
 }
 
+function circleBackToTop() {
+  closeSleeves();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  const pills = document.getElementById("payPills");
+  if (pills) {
+    pills.style.outline = "2px solid #FF0421";
+    pills.style.borderRadius = "8px";
+    setTimeout(() => { pills.style.outline = "none"; }, 1800);
+  }
+}
+
 function toggleSlice(sym) {
   if (pickedSlices.includes(sym)) {
     if (pickedSlices.length > 1) pickedSlices = pickedSlices.filter(s => s !== sym);
@@ -72,12 +83,11 @@ function renderSleeves() {
   const card1 = el("div", "step-card");
   card1.append(el("strong", "", "Web3 Wallet Reminder (Not a Regular App): "), document.createTextNode("Native "), el("span", "op-red", "OP"), document.createTextNode(" network tokens are hard to find on basic exchange apps. Open this page inside a self-custody Web3 Wallet (Rabby, MetaMask, or Coinbase Wallet) switched to Optimism (OP)."));
 
-  const cheapBtn = el("a", "btn-cheap", "Get Cheap OP Network Tokens (USDC / OP) \u2197");
-  cheapBtn.href = u("app.uniswap.org", "/swap?chain=optimism&outputCurrency=" + PAY_TOKENS[0].address);
-  cheapBtn.target = "_blank"; cheapBtn.rel = "noopener";
+  const cheapBtn = el("button", "btn-cheap", "\u2191 Select Cheap OP Token & Mint Above");
+  cheapBtn.onclick = circleBackToTop;
 
   const fine = el("div", "fine-print");
-  const p1 = el("p"); p1.append(el("strong", "", "What You Receive & Time to Expect: "), document.createTextNode("Receive $1.00 Dollar Bar ERC-20 shares (0.995 shares/$1). Instant DEX delivers immediately (0 wait); Direct Vault Mint locks your price at purchase with a 24-hour anti-flash-loan security hold."));
+  const p1 = el("p"); p1.append(el("strong", "", "What You Receive & Time to Expect: "), document.createTextNode("Receive $1.00 Dollar Bar ERC-20 shares (0.995 shares/$1). Direct Vault Mint locks your price the exact second you buy with Chamber's standard 24-hour anti-flash-loan security hold."));
   const p2 = el("p"); p2.append(el("strong", "", "Vault vs. Platform: "), document.createTextNode("This Platform is your storefront; the Chamber Vault is the non-custodial smart contract on Optimism holding the assets."));
   const p3 = el("p"); p3.append(el("strong", "", "Live Index vs. Live Crypto: "), document.createTextNode("Live Crypto is a single coin; a Live Index ($1.00 Bar) automatically feeds and rebalances your basket behind the scenes."));
   fine.append(p1, p2, p3);
@@ -124,10 +134,9 @@ function renderSleeves() {
 
   const lMsg = el("div", "status-msg"); lMsg.id = "launchMsg"; lMsg.style.wordBreak = "break-word";
   s2.append(handle2, head2, btcCard, aiCard, sliceLabel, fRow, row, lMsg);
-}
-async function fetchLivePrices() {
+  async function fetchLivePrices() {
   try {
-    const res = await fetch(u("api." + "coingecko.com", "/api/v3/simple/price?ids=optimism,bitcoin,ethereum&vs_currencies=usd"));
+    const res = await fetch(u("api." + "coingecko." + "com", "/api/v3/simple/price?ids=optimism,bitcoin,ethereum&vs_currencies=usd"));
     const d = await res.json();
     livePrices = { op: d.optimism?.usd || 0, btc: d.bitcoin?.usd || 0, eth: d.ethereum?.usd || 0 };
     document.getElementById("opPrice").textContent = livePrices.op ? "$" + livePrices.op.toFixed(2) : "Live";
@@ -171,12 +180,13 @@ function renderVaults() {
     qDisp.append(qNum, qSub); ctrls.append(minus, qDisp, plus);
     const presets = el("div", "presets");
     [1, 5, 10, 25].forEach(val => { const pb = el("button", "preset-btn", "$" + val); pb.onclick = () => setQty(i, val); presets.appendChild(pb); });
-    const actions = el("div", "actions"), mBtn = el("button", "btn-mint", "Vault Mint $1"), dLink = el("a", "btn-dex", "Instant DEX"), aBtn = el("button", "btn-add", "+ Wallet");
+    const actions = el("div", "actions"), mBtn = el("button", "btn-mint", "Vault Mint $1"), rBtn = el("button", "btn-dex", "Restricted");
     mBtn.onclick = () => mintBar(i);
-    dLink.href = u("app." + "uniswap.org", "/swap?chain=optimism&inputCurrency=" + PAY_TOKENS[0].address + "&outputCurrency=" + v.address);
-    dLink.target = "_blank"; dLink.rel = "noopener";
+    rBtn.disabled = true;
+    rBtn.style.cssText = "opacity:0.42;cursor:not-allowed;border-color:#4b5563;color:#9ca3af;";
+    const aBtn = el("button", "btn-add", "+ Wallet");
     aBtn.onclick = () => addToken(i);
-    actions.append(mBtn, dLink, aBtn);
+    actions.append(mBtn, rBtn, aBtn);
     const msg = el("div", "status-msg"); msg.id = "msg-" + i;
     card.append(top, ctrls, presets, actions, msg);
     list.appendChild(card);
@@ -185,8 +195,8 @@ function renderVaults() {
   VAULTS.forEach(v => {
     const row = el("div", "dir-item"), links = el("div");
     const cLink = el("a", "", "Chamber"), sLink = el("a", "", "Scan");
-    cLink.href = u("chamberfi.com", "/vault/" + v.address); cLink.target = "_blank"; cLink.rel = "noopener";
-    sLink.href = u("optimistic.etherscan.io", "/address/" + v.address); sLink.target = "_blank"; sLink.rel = "noopener";
+    cLink.href = u("chamberfi." + "com", "/vault/" + v.address); cLink.target = "_blank"; cLink.rel = "noopener";
+    sLink.href = u("optimistic." + "etherscan." + "io", "/address/" + v.address); sLink.target = "_blank"; sLink.rel = "noopener";
     links.append(cLink, document.createTextNode(" \u2022 "), sLink);
     row.append(el("div", "", plainTicker(v) + " \u2022 " + v.address.slice(0, 6) + "..." + v.address.slice(-4)), links);
     dir.appendChild(row);
@@ -196,12 +206,11 @@ function renderVaults() {
 function setQty(i, val) { quantities[i] = Math.max(1, Math.floor(val)); updateCard(i); }
 
 function updateCard(i) {
-  const q = quantities[i], tok = PAY_TOKENS[selectedPayIdx];
+  const q = quantities[i];
   document.getElementById("qty-" + i).textContent = q + " " + (q === 1 ? "Bar" : "Bars") + " (" + getPayAmountDisplay(q) + ")";
   document.getElementById("est-" + i).textContent = "Est. " + (q * 0.995).toFixed(3) + " " + plainTicker(VAULTS[i]) + " shares";
-  const mBtns = document.querySelectorAll(".btn-mint"), dBtns = document.querySelectorAll(".btn-dex");
+  const mBtns = document.querySelectorAll(".btn-mint");
   if (mBtns[i]) mBtns[i].textContent = "Vault Mint $" + q;
-  if (dBtns[i]) dBtns[i].href = u("app." + "uniswap.org", "/swap?chain=optimism&inputCurrency=" + tok.address + "&outputCurrency=" + VAULTS[i].address);
 }
 
 async function connectWallet() {
@@ -226,7 +235,7 @@ async function mintBar(i) {
   if (tok.symbol === "USDC") { rawUnits = BigInt(dollars) * 1000000n; }
   else {
     const price = tok.symbol === "OP" ? livePrices.op : tok.symbol === "WETH" ? livePrices.eth : livePrices.btc;
-    if (!price) { msgEl.textContent = "Waiting for live price feed—or use USDC / Instant DEX."; return; }
+    if (!price) { msgEl.textContent = "Waiting for live price feed—or use USDC."; return; }
     rawUnits = BigInt(Math.ceil((dollars / price) * (10 ** tok.decimals)));
   }
   const hexAmt = rawUnits.toString(16);
@@ -249,3 +258,4 @@ renderSleeves();
 renderPayPills();
 renderVaults();
 fetchLivePrices();
+
