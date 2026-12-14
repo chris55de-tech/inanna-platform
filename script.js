@@ -146,9 +146,7 @@ function renderSleeves() {
     document.getElementById("opPrice").textContent = "Live";
     document.getElementById("btcPrice").textContent = "Live";
   }
-}
 
-function renderPayPills() {
   const box = document.getElementById("payPills"); box.innerHTML = "";
   PAY_TOKENS.forEach((t, idx) => {
     const b = el("button", "pay-pill" + (idx === selectedPayIdx ? " active" : ""), t.symbol);
