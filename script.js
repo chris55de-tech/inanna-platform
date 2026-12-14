@@ -28,9 +28,10 @@ function buildTickerNode(v) {
 }
 
 function openSleeve(n) {
+  if (n !== 1) return;
   closeSleeves();
   document.getElementById("backdrop").classList.add("open");
-  document.getElementById("sleeve" + n).classList.add("open");
+  document.getElementById("sleeve1").classList.add("open");
 }
 
 function closeSleeves() {
@@ -69,6 +70,12 @@ function buildLaunchTicket() {
 }
 
 function renderSleeves() {
+  const tabs = document.querySelectorAll(".sleeve-tab");
+  if (tabs[1]) {
+    tabs[1].disabled = true;
+    tabs[1].style.cssText = "opacity:0.45;cursor:not-allowed;";
+  }
+
   const s1 = document.getElementById("sleeve1"); s1.innerHTML = "";
   const handle1 = el("div", "sleeve-handle"); handle1.onclick = closeSleeves;
   const head1 = el("div", "sleeve-head"), h3_1 = el("h3"), push1 = el("button", "btn-push", "Push Away \u2193");
@@ -134,7 +141,9 @@ function renderSleeves() {
 
   const lMsg = el("div", "status-msg"); lMsg.id = "launchMsg"; lMsg.style.wordBreak = "break-word";
   s2.append(handle2, head2, btcCard, aiCard, sliceLabel, fRow, row, lMsg);
-   } async function fetchLivePrices() {  function fetchLivePrices() {
+}
+
+async function fetchLivePrices() {
   try {
     const res = await fetch(u("api." + "coingecko." + "com", "/api/v3/simple/price?ids=optimism,bitcoin,ethereum&vs_currencies=usd"));
     const d = await res.json();
@@ -146,8 +155,9 @@ function renderSleeves() {
     document.getElementById("opPrice").textContent = "Live";
     document.getElementById("btcPrice").textContent = "Live";
   }
-   function renderPayPills() {
+}
 
+function renderPayPills() {
   const box = document.getElementById("payPills"); box.innerHTML = "";
   PAY_TOKENS.forEach((t, idx) => {
     const b = el("button", "pay-pill" + (idx === selectedPayIdx ? " active" : ""), t.symbol);
@@ -190,16 +200,19 @@ function renderVaults() {
     card.append(top, ctrls, presets, actions, msg);
     list.appendChild(card);
   });
-  const dir = document.getElementById("officialDir"); dir.innerHTML = "";
-  VAULTS.forEach(v => {
-    const row = el("div", "dir-item"), links = el("div");
-    const cLink = el("a", "", "Chamber"), sLink = el("a", "", "Scan");
-    cLink.href = u("chamberfi." + "com", "/vault/" + v.address); cLink.target = "_blank"; cLink.rel = "noopener";
-    sLink.href = u("optimistic." + "etherscan." + "io", "/address/" + v.address); sLink.target = "_blank"; sLink.rel = "noopener";
-    links.append(cLink, document.createTextNode(" \u2022 "), sLink);
-    row.append(el("div", "", plainTicker(v) + " \u2022 " + v.address.slice(0, 6) + "..." + v.address.slice(-4)), links);
-    dir.appendChild(row);
-  });
+  const dir = document.getElementById("officialDir");
+  if (dir) {
+    dir.innerHTML = "";
+    VAULTS.forEach(v => {
+      const row = el("div", "dir-item"), links = el("div");
+      const cLink = el("a", "", "Chamber"), sLink = el("a", "", "Scan");
+      cLink.href = u("chamberfi." + "com", "/vault/" + v.address); cLink.target = "_blank"; cLink.rel = "noopener";
+      sLink.href = u("optimistic." + "etherscan." + "io", "/address/" + v.address); sLink.target = "_blank"; sLink.rel = "noopener";
+      links.append(cLink, document.createTextNode(" \u2022 "), sLink);
+      row.append(el("div", "", plainTicker(v) + " \u2022 " + v.address.slice(0, 6) + "..." + v.address.slice(-4)), links);
+      dir.appendChild(row);
+    });
+  }
 }
 
 function setQty(i, val) { quantities[i] = Math.max(1, Math.floor(val)); updateCard(i); }
@@ -257,4 +270,3 @@ renderSleeves();
 renderPayPills();
 renderVaults();
 fetchLivePrices();
-
