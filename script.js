@@ -134,7 +134,7 @@ function renderSleeves() {
 
   const lMsg = el("div", "status-msg"); lMsg.id = "launchMsg"; lMsg.style.wordBreak = "break-word";
   s2.append(handle2, head2, btcCard, aiCard, sliceLabel, fRow, row, lMsg);
-  async function fetchLivePrices() {
+   } async function fetchLivePrices() {  function fetchLivePrices() {
   try {
     const res = await fetch(u("api." + "coingecko." + "com", "/api/v3/simple/price?ids=optimism,bitcoin,ethereum&vs_currencies=usd"));
     const d = await res.json();
