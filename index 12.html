@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>INANNA 16/2.6 • Multi-Chain $1.00 Dollar Bar Index Storefront</title>
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --panel: #131722;
+      --panel-2: #191f2e;
+      --border: #273046;
+      --accent: #e63946;
+      --accent-soft: rgba(230, 57, 70, 0.14);
+      --gold: #f4a261;
+      --green: #2ec4b6;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    header {
+      background: linear-gradient(135deg, #161b28 0%, #1f1419 100%);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--accent);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .brand img {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      object-fit: cover;
+      background: #000;
+    }
+    .brand h1 {
+      font-size: 1.35rem;
+      color: #fff;
+      letter-spacing: 0.4px;
+    }
+    .letterhead {
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .wallet-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+    button, select, input {
+      font-family: inherit;
+      font-size: 0.9rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      background: var(--panel-2);
+      color: var(--text);
+    }
+    button {
+      cursor: pointer;
+      font-weight: 600;
+      transition: opacity 0.15s ease;
+    }
+    button:hover { opacity: 0.9; }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn-secondary {
+      background: #1e2638;
+      border-color: #33415c;
+    }
+    .btn-sell {
+      background: rgba(244, 162, 97, 0.15);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .tab-btn {
+      padding: 11px 8px;
+      text-align: center;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+    }
+    .tab-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .sleeve { display: none; }
+    .sleeve.active { display: block; }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .flagship {
+      border: 1px solid var(--gold);
+      background: linear-gradient(145deg, #171c2b 0%, #241b17 100%);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .badge-gold {
+      background: rgba(244, 162, 97, 0.18);
+      color: var(--gold);
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 12px;
+    }
+    .row-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+      align-items: center;
+    }
+    .muted { color: var(--muted); font-size: 0.84rem; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8rem; }
+    .slider-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      z-index: 50;
+      padding: 16px;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      max-width: 480px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+    .status-toast {
+      background: #132a27;
+      border: 1px solid var(--green);
+      color: #d8f3dc;
+      padding: 12px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      font-size: 0.85rem;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="hero-top">
+      <div class="brand">
+        <img src="coin 2.png" alt="INANNA 16/2.6 Emblem" onerror="this.style.display='none'" />
+        <div>
+          <div class="letterhead">INANNA 16/2.6 • MOTHER WEB ENGINE</div>
+          <h1>$1.00 Dollar Bar Index Storefront</h1>
+          <div class="muted">Direct-to-Buyer ERC-20 Minting • Option A (WETH + Double-BTC) Max Sweeper</div>
+        </div>
+      </div>
+      <div>
+        <span class="badge badge-gold">12% Perf Fee • 2% Mgmt Fee</span>
+      </div>
+    </div>
+
+    <div class="wallet-bar">
+      <button id="connectBtn" class="btn-primary" onclick="connectWallet()">Connect Wallet</button>
+      <select id="networkSelect" onchange="switchSelectedNetwork(this.value)">
+        <option value="optimism">Optimism (Live)</option>
+        <option value="arbitrum">Arbitrum One</option>
+        <option value="polygon">Polygon (POL)</option>
+      </select>
+      <button class="btn-secondary" onclick="openApprovedCoinsModal()">Approved Coins ⓘ</button>
+    </div>
+    <div id="walletStatus" class="muted mono" style="margin-top:8px;">Wallet: Not Connected • Sweeper Gas Hook: 0xcd66...f052</div>
+  </header>
+
+  <div id="statusToast" class="status-toast"></div>
+
+  <nav class="tabs">
+    <button class="tab-btn active" onclick="showSleeve(1, this)">1. Vault Guide</button>
+    <button class="tab-btn" onclick="showSleeve(2, this)">2. Build Index</button>
+    <button class="tab-btn" onclick="showSleeve(3, this)">3. Live Comparables</button>
+  </nav>
+
+  <!-- SLEEVE 1: FLAGSHIP OP FoF + $1.00 DOLLAR BARS -->
+  <section id="sleeve-1" class="sleeve active">
+    <div id="flagshipCard" class="card flagship"></div>
+    <h3 style="margin: 14px 0 10px; font-size: 1rem;">$1.00 Dollar Bar Vaults (Direct Buyer Token Delivery)</h3>
+    <div id="vaultGrid" class="grid-2"></div>
+  </section>
+
+  <!-- SLEEVE 2: SMART COMBO-ROUTING BUILD YOUR OWN INDEX -->
+  <section id="sleeve-2" class="sleeve">
+    <div class="card">
+      <span class="badge badge-gold">SMART COMBO-ROUTING • ZERO DUPLICATE VAULTS</span>
+      <h2 style="font-size: 1.15rem; margin-bottom: 6px;">Build Your Own Custom Index Mix</h2>
+      <p class="muted" style="margin-bottom: 12px;">
+        Name your custom mix and set weights. Your deposit routes directly into matching live vaults, mints ERC-20 shares straight to your wallet (receiver = buyer), and attaches Botti 5 gas hooks automatically.
+      </p>
+
+      <div style="display:grid; gap:10px; margin-bottom:12px;">
+        <input id="customMixName" type="text" placeholder="Custom Mix Name (e.g., Weekend Double-BTC + OP Mix)" />
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <select id="customDepositToken"></select>
+          <input id="customUsdAmount" type="number" min="1" step="0.5" value="5" placeholder="Amount ($)" style="width:120px;" />
+        </div>
+      </div>
+
+      <div id="comboSliders"></div>
+
+      <div class="card" style="background: var(--panel-2); margin-top: 12px;">
+        <div id="comboMatchSummary" class="muted">Adjust weights to preview matched vaults.</div>
+        <div class="mono" style="margin-top:6px; color: var(--gold);">
+          Custom Index Purchase Spread: 1.5% ($0.015 per $1.00) • Vault Perf Fee: 12%
+        </div>
+      </div>
+
+      <div class="row-actions">
+        <button class="btn-primary" onclick="executeSmartComboMint()">Mint Custom Mix to My Wallet</button>
+      </div>
+    </div>
+
+    <div id="customReceiptCard" class="card" style="display:none; border-color: var(--green);"></div>
+  </section>
+
+  <!-- SLEEVE 3: LIVE COMPARABLES & QUICK ENGINE -->
+  <section id="sleeve-3" class="sleeve">
+    <div class="card">
+      <span class="badge">OPTION A • 100% MAX SWEEPER ACTIVE</span>
+      <h2 style="font-size: 1.1rem; margin-bottom: 6px;">Mother Web & Feeder Vault Engine</h2>
+      <p class="muted">
+        All incoming deposits (&ge; $0.50) and +12% feeder gains sweep 100% into protected WETH + Double-BTC (WBTC &amp; tBTC) with neverSellCore locked.
+      </p>
+    </div>
+    <div id="engineVaultList" class="grid-2"></div>
+  </section>
+
+  <!-- APPROVED NETWORK COINS POP-UP MODAL -->
+  <div id="coinsModal" class="modal-backdrop" onclick="if(event.target===this) closeApprovedCoinsModal()">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 id="modalNetworkTitle" style="font-size:1.05rem;">Approved Network Coins</h3>
+        <button class="btn-secondary" onclick="closeApprovedCoinsModal()" style="padding:4px 10px;">✕</button>
+      </div>
+      <p class="muted" style="margin-bottom:10px;">
+        Tap Copy or Add to Wallet for any approved deposit/core asset on this network.
+      </p>
+      <div id="approvedCoinsList"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
