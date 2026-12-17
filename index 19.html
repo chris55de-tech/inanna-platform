@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>INANNA PLATFORM — Dollar Tokens</title>
+  <style>
+    :root {
+      --bg: #080c16;
+      --card: #0f172a;
+      --card-elev: #131e36;
+      --border: #1e293b;
+      --gold: #f59e0b;
+      --gold-soft: rgba(245, 158, 11, 0.14);
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --crimson: #ef4444;
+      --dark-orange: #ea580c;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      padding: 0 14px 96px 14px;
+      background: radial-gradient(circle at top, #11192e 0%, var(--bg) 60%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    .container { max-width: 480px; margin: 0 auto; }
+
+    /* Top Utility Bar */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 14px 0 12px 0;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(8, 12, 22, 0.92);
+      backdrop-filter: blur(10px);
+    }
+    .pill-top {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 9px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    select.pill-top { appearance: none; padding-right: 22px; }
+    .btn-wallet {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      color: #080c16;
+      border: none;
+      border-radius: 999px;
+      padding: 9px 14px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Locked Red Letterhead with Large Centered Doberman Emblem */
+    .letterhead {
+      background: linear-gradient(160deg, #dc2626 0%, #991b1b 55%, #450a0a 100%);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 22px;
+      padding: 22px 16px 20px 16px;
+      text-align: center;
+      box-shadow: 0 16px 36px rgba(220, 38, 38, 0.25);
+      margin-bottom: 16px;
+    }
+    .coin-ring {
+      width: 156px;
+      height: 156px;
+      margin: 0 auto 14px auto;
+      border-radius: 50%;
+      border: 4px solid var(--gold);
+      background: #0b0f19;
+      box-shadow: 0 0 28px rgba(245, 158, 11, 0.4);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .coin-ring img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .brand-title {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      color: var(--dark-orange);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+    }
+    .brand-sub {
+      margin: 6px 0 0 0;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: var(--dark-orange);
+    }
+
+    /* Sleeves */
+    .sleeve { display: none; }
+    .sleeve.active { display: block; }
+
+    /* Cards & Sparkline Charts */
+    .vault-card {
+      background: linear-gradient(180deg, var(--card-elev) 0%, var(--card) 100%);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 15px;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .vault-name {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+      margin: 0;
+    }
+    .vault-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .price-box { text-align: right; }
+    .live-price {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--gold);
+    }
+    .live-delta {
+      display: inline-block;
+      margin-top: 2px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .delta-up { background: var(--emerald-soft); color: var(--emerald); }
+    .delta-down { background: rgba(239, 68, 68, 0.14); color: var(--crimson); }
+
+    .spark-wrap {
+      background: rgba(8, 12, 22, 0.65);
+      border: 1px solid rgba(30, 41, 59, 0.8);
+      border-radius: 12px;
+      padding: 6px 8px;
+      margin-bottom: 12px;
+    }
+    .spark-wrap svg {
+      width: 100%;
+      height: 44px;
+      display: block;
+    }
+    .spark-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    /* Controls */
+    .input-row {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .field {
+      width: 100%;
+      background: #080c16;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .btn-buy {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #04130d;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 10px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-sell {
+      background: #172033;
+      color: var(--text);
+      border: 1px solid #2b3954;
+      border-radius: 12px;
+      padding: 11px 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-watch {
+      width: 100%;
+      background: transparent;
+      border: 1px dashed rgba(245, 158, 11, 0.45);
+      color: var(--gold);
+      border-radius: 10px;
+      padding: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Sleeve 2 Builder */
+    .section-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .section-title {
+      margin: 0 0 6px 0;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--gold);
+    }
+    .section-desc {
+      margin: 0 0 12px 0;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .weight-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(30, 41, 59, 0.6);
+      font-size: 13px;
+    }
+    .weight-row input {
+      width: 72px;
+      background: #080c16;
+      border: 1px solid var(--border);
+      color: var(--emerald);
+      border-radius: 8px;
+      padding: 6px 8px;
+      text-align: right;
+      font-weight: 800;
+    }
+    .fee-note {
+      background: var(--gold-soft);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: var(--gold);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 11px;
+      font-weight: 700;
+      margin: 12px 0;
+    }
+
+    /* Sleeve 3 FoF Pills & Sweeper Panel */
+    .fof-pills {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .fof-pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 12px;
+      padding: 10px 8px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+    }
+    .fof-pill.active {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+    .stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .stat-box {
+      background: #080c16;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+    }
+    .stat-label { font-size: 10px; color: var(--muted); }
+    .stat-val { font-size: 13px; font-weight: 800; color: var(--emerald); margin-top: 3px; }
+
+    /* Bottom Navigation Pills */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: rgba(8, 12, 22, 0.95);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 10px 12px 16px 12px;
+    }
+    .bottom-inner {
+      max-width: 480px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .nav-pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 10px 6px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+    }
+    .nav-pill.active {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      color: #080c16;
+      border-color: transparent;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(0, 0, 0, 0.78);
+      padding: 20px 14px;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card);
+      border: 1px solid var(--gold);
+      border-radius: 20px;
+      padding: 18px;
+      max-height: 82vh;
+      overflow-y: auto;
+    }
+    .coin-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+    }
+    .toast {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #10b981;
+      color: #04130d;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      z-index: 90;
+      display: none;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.45);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Utility Bar -->
+    <div class="top-bar">
+      <select id="networkSelect" class="pill-top" aria-label="Network">
+        <option value="optimism">Optimism</option>
+        <option value="arbitrum">Arbitrum One</option>
+        <option value="polygon">Polygon</option>
+      </select>
+      <button id="openCoinsBtn" class="pill-top" type="button">Approved Coins &#9432;</button>
+      <button id="connectBtn" class="btn-wallet" type="button">Connect Wallet</button>
+    </div>
+
+    <!-- Locked Red Letterhead with Large Centered Coin Emblem -->
+    <header class="letterhead">
+      <div class="coin-ring">
+        <img src="coin 2.png" alt="" />
+      </div>
+      <h1 class="brand-title">INANNA PLATFORM</h1>
+      <p class="brand-sub">Dollar tokens</p>
+    </header>
+
+    <!-- SLEEVE 1: Simple $1.00 Dollar Tokens with Live Price Charts -->
+    <main id="sleeve-1" class="sleeve active">
+      <div id="dollarVaultList"></div>
+    </main>
+
+    <!-- SLEEVE 2: Build Your Own Custom Index (Smart Combo-Routing) -->
+    <section id="sleeve-2" class="sleeve">
+      <div class="section-card">
+        <h2 class="section-title">Build Your Own Custom Index</h2>
+        <p class="section-desc">
+          Pick your weights across INANNA Dollar Bars. Smart Combo-Routing splits your deposit directly into existing live vaults and delivers ERC-20 shares straight to your wallet.
+        </p>
+        <input id="customMixName" class="field" type="text" placeholder="Name your custom index (e.g. Weekend Growth)" style="margin-bottom:10px;" />
+        <div id="customWeightsBox"></div>
+        <div class="fee-note">
+          Custom Index Mint Spread: 1.5% ($0.015 per $1.00) • Direct-to-Buyer ERC-20 Delivery
+        </div>
+        <div class="input-row">
+          <select id="customDepositToken" class="field">
+            <option value="USDC">USDC</option>
+            <option value="WETH">WETH</option>
+            <option value="OP">OP</option>
+            <option value="WBTC">WBTC</option>
+          </select>
+          <input id="customDepositAmt" class="field" type="number" min="1" step="1" value="5" />
+        </div>
+        <button id="mintCustomBtn" class="btn-buy" style="width:100%;" type="button">Mint Custom Index Basket</button>
+      </div>
+    </section>
+
+    <!-- SLEEVE 3: Live Comparables, 2 FoF Pills & Automated Sweeper Telemetry -->
+    <section id="sleeve-3" class="sleeve">
+      <div class="fof-pills">
+        <button class="fof-pill active" data-fof="op-fof" type="button">1. OP Flagship FoF</button>
+        <button class="fof-pill" data-fof="btc-fof" type="button">2. Double-BTC Core FoF</button>
+      </div>
+      <div id="fofSpotlightCard"></div>
+
+      <div class="section-card">
+        <h2 class="section-title">Automated Sweeper &amp; Gas Hook</h2>
+        <p class="section-desc">
+          20-second autonomous compounding via 1inch with <code>neverSellCore: true</code> protection. 100% of incoming deposits (&ge; $0.50) and +12% feeder surges sweep into Option A Core (WETH + WBTC + tBTC).
+        </p>
+        <div class="stat-grid">
+          <div class="stat-box">
+            <div class="stat-label">Sweeper Gas Hook</div>
+            <div class="stat-val">0xcd66...f052</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Sweep Mode</div>
+            <div class="stat-val">100% Option A Core</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Feeder Skim Trigger</div>
+            <div class="stat-val">+12.0% Surge</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Protocol Fee Split</div>
+            <div class="stat-val">12% Perf • 2% Mgmt</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Pinned Bottom Sleeve Navigation -->
+  <nav class="bottom-nav">
+    <div class="bottom-inner">
+      <button class="nav-pill active" data-target="sleeve-1" type="button">1. Vault Guide</button>
+      <button class="nav-pill" data-target="sleeve-2" type="button">2. Build Index</button>
+      <button class="nav-pill" data-target="sleeve-3" type="button">3. Live Comparables</button>
+    </div>
+  </nav>
+
+  <!-- Approved Network Coins Modal -->
+  <div id="coinsModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <strong style="color:var(--gold);font-size:15px;">Approved Network Coins</strong>
+        <button id="closeCoinsBtn" class="pill-top" type="button">Close &#10005;</button>
+      </div>
+      <div id="approvedCoinsList"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
