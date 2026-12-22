@@ -1,0 +1,57 @@
+================================================================================
+INANNA ECOSYSTEM - MASTER CONSOLIDATION & LIVE LAUNCH HANDOFF (v2)
+Updated: Tuesday, December 22, 2026 (10:46 AM EST)
+================================================================================
+
+1. LIVE DEPLOYED APPS & REPOSITORIES (ALL ACTIVE)
+--------------------------------------------------------------------------------
+- Unified Store Command Dashboard (Master Control + Lagoon Slot):
+  https://chris55de-tech.github.io/piggy-vault-v2/store-dashboard.html
+- Genesis Card #001 (24-Year Legacy Time-Lock Gift Card -> Unlocks Dec 22, 2050):
+  https://chris55de-tech.github.io/piggy-vault-v2/genesis-card-001.html
+- Piggy AI Incubation Vault (App #1):
+  https://chris55de-tech.github.io/piggy-vault-v2/
+- Gift Card & $1 Dollar Coin App (App #2):
+  https://chris55de-tech.github.io/piggy-vault-v2/app-hub.html
+- Gridiron Protocol Side Platform (Email/Password Arcade + Hall of Records):
+  https://chris55de-tech.github.io/piggy-vault-v2/gridiron-protocol.html
+- Multi-Sport Crypto Survivor v3 (NFL, NCAA W/M, NHL Best-of-7):
+  https://chris55de-tech.github.io/piggy-vault-v2/survivor-v3.html
+- Main 24-Vault Storefront (inanna-platform):
+  https://chris55de-tech.github.io/inanna-platform/
+- AI Index Builder Lab (SONIC, MONAD, DOGE/SHIB + 100 IN/ Claim):
+  https://chris55de-tech.github.io/inanna-platform/lab.html
+- Template #1 Vault (Untouched Baseline):
+  https://chris55de-tech.github.io/crypto-access-vault/
+- 24/7 Railway Sweeper Bot (-inanna-bot / project: resilient-youthfulness):
+  ACTIVE with ONEINCH_API_KEY + TRADER_PRIVATE_KEY saved in Variables.
+
+2. LIVE KEYS & WALLETS (LOCKED IN)
+--------------------------------------------------------------------------------
+- Coinbase Developer Project ID: b54eb368-cb1e-4c22-abb1-f6e3beaa102e
+  (Saved in Live Keys on both piggy-vault-v2/ and piggy-vault-v2/app-hub.html)
+- Pimlico Optimism Paymaster (Chain ID 10): Saved & active ($0.00 ETH gas)
+- Owner Wallet (Account 1 - Offline/Cold): 0x6e219346Cc69584768467a29eA48c88c03B23c43
+- Botti 5 Operational / Redemption Desk: 0xcd668E0f1CA37Ac4A07733b42f01A9433d42f052
+- Personal Wallet Label: BleuPrinted
+- Strict Exclusion: Never use or mention Rabby or MetaMask wallets.
+
+3. 6-YEAR PROFIT CONSOLIDATION & SEPARATION ARCHITECTURE (90% HOUSE MONEY)
+--------------------------------------------------------------------------------
+- Rule 1: Zero-Loss Preservation - Never throw out, burn, or discard any token.
+- Rule 2: 1-Wallet-Per-Network Separation (Base, Optimism, Arbitrum, Polygon, Sonic, Monad).
+- Rule 3: Mission-Labeled Wallets + 1-Tap Hide/Unhide Dust & Trial Toggle:
+  * W-01 Mother Core (90% Profit Floor): WETH + WBTC + tBTC (neverSellCore: true).
+  * W-02 Network Share-Build Engine: Dedicated per network (Sonic, MON, Base, OP, Arb, Poly, DOGE/SHIB).
+  * W-03 Presale & Launchpad Sandbox: Isolated wallet for presale/trial launches.
+  * W-04 Medical & Biotech Vault: Dedicated wallet for medical/healthcare tokens.
+  * W-05 6-Year Trial & Low-Value Archive: Preserves trillions of floor-price shares; Hide/Unhide on dashboard.
+  * W-06 Store & Gift Card Operations: Powers Store Login, "Buy All Store", 1 ARB Engine,
+    24-Yr Legacy Gift Cards (Genesis #001 -> Dec 22, 2050), and Thursday Lagoon Finance Vault Slot.
+
+4. COMPLETED MILESTONES (DEC 22, 2026)
+--------------------------------------------------------------------------------
+[DONE] store-dashboard.html (Store Login, W-01–W-06, Buy All Store, Sonic/DOGE/MON/1 ARB, Lagoon Slot, Nav Bar)
+[DONE] genesis-card-001.html (24-Year Time-Lock Gift Card unlocking Dec 22, 2050 + Printable QR + Nav Bar)
+[DONE] INANNA-Grand-Engine-Blueprint.pdf (Printable 1-Page Master Architecture PDF)
+================================================================================
