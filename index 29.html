@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>INANNA PLATFORM • 24-Vault Storefront</title>
+<style>
+:root{--bg:#0b0d12;--card:#141822;--line:#262d3d;--gold:#f59e0b;--txt:#f3f4f6;--mut:#9ca3af;--ok:#10b981}
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,sans-serif}
+body{background:var(--bg);color:var(--txt);padding:18px 14px 80px;line-height:1.45}
+.hdr{text-align:center;margin-bottom:18px}
+.hdr img{width:68px;height:68px;border-radius:50%;border:2px solid var(--gold);margin-bottom:8px}
+.badge{display:inline-block;background:rgba(245,158,11,.15);color:var(--gold);padding:4px 10px;border-radius:12px;font-size:11px;font-weight:700;margin-top:4px}
+.hub-cta{display:block;width:100%;padding:14px;background:var(--gold);color:#000;text-align:center;text-decoration:none;font-weight:900;border-radius:14px;margin-bottom:14px;font-size:14px}
+.sub-links{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}
+.sub-links a{background:var(--card);border:1px solid var(--line);color:var(--txt);text-decoration:none;padding:11px;border-radius:12px;text-align:center;font-size:12px;font-weight:700}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:14px}
+.tabs button{background:var(--card);border:1px solid var(--line);color:var(--mut);padding:9px 4px;border-radius:10px;font-size:11px;font-weight:700}
+.tabs button.on{border-color:var(--gold);color:var(--txt);background:#1c2130}
+.vcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.vcard b{font-size:14px;display:block}.vcard span{font-size:11px;color:var(--mut)}
+.buybtn{background:var(--ok);color:#041b11;border:none;padding:9px 14px;border-radius:10px;font-weight:800;font-size:12px;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="hdr">
+  <img src="https://chris55de-tech.github.io/inanna-platform/coin%202.png" alt="INANNA">
+  <h1 style="font-size:20px">INANNA PLATFORM <span style="font-size:12px;color:var(--gold)">v1.5</span></h1>
+  <p style="font-size:12px;color:var(--mut)">Multi-Chain Dollar Bars & Automated Share-Piling Engine</p>
+  <div class="badge">0.5% Entry • 2% Mgmt • 8% Perf • 2% Exit • 60/20/20 Split</div>
+</div>
+
+<a class="hub-cta" href="trade-hub.html">OPEN BREATHABLE TRADE HUB & VAULT MOUNT →</a>
+
+<div class="sub-links">
+  <a href="lab.html">AI Index Builder (Lab)</a>
+  <a href="https://chris55de-tech.github.io/piggy-vault-v2/app-hub.html">Personal App & Gift Card</a>
+</div>
+
+<div class="tabs">
+  <button class="on" onclick="filterNet(this,'ALL')">All (24)</button>
+  <button onclick="filterNet(this,'OP')">Optimism (1)</button>
+  <button onclick="filterNet(this,'ARB')">Arbitrum (12)</button>
+  <button onclick="filterNet(this,'POLY')">Polygon (11)</button>
+</div>
+
+<div id="vaultList"></div>
+
+<script>
+const VAULTS = [
+  {name:'IN / OP Power Hub', net:'OP', desc:'Optimism Hub • $1 Dollar Bar & Pimlico Gasless'},
+  {name:'IN / SOL Power Build', net:'ARB', desc:'Solana Power Index • Share-Piling Engine'},
+  {name:'IN / ARB Power Core', net:'ARB', desc:'Arbitrum One Core + Dip Reloads'},
+  {name:'IN / KRAZYK Index', net:'ARB', desc:'High-Beta Basket • +12% Skim Lock'},
+  {name:'Option A Mother Core', net:'ARB', desc:'WETH + WBTC + tBTC • Never Sold Floor'},
+  {name:'POL Multi-Vault Feeder', net:'POLY', desc:'Polygon Web • 11 Automated Feeders'}
+];
+function render(net){
+  const box = document.getElementById('vaultList');
+  box.innerHTML = '';
+  VAULTS.filter(v => net==='ALL' || v.net===net).forEach(v => {
+    box.innerHTML += `<div class="vcard"><div><b>${v.name}</b><span>${v.desc}</span></div><a class="buybtn" href="trade-hub.html">$1 Buy</a></div>`;
+  });
+}
+function filterNet(btn, net){
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  render(net);
+}
+render('ALL');
+</script>
+</body>
+</html>
